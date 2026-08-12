@@ -1,5 +1,7 @@
 # LG-TPR: Label-Guided Transductive Prototype Refinement
 
+[English](README_EN.md) | **简体中文**
+
 本仓库实现论文 **Label-Guided Transductive Prototype Refinement for Few-Shot Text Classification**。代码已由原始 LAQDA 实现升级为论文中的完整 LG-TPR 流程，适用于小样本文本分类的 episodic meta-training 与 transductive meta-testing。
 
 LG-TPR 在每个 episode 中同时使用三类任务内信息：带标签的 support set、候选类别的文本名称，以及不带标签的完整 query batch。测试时不会读取 query 的真实标签；query 只作为传导式分布信息参与原型细化。
