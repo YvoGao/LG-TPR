@@ -118,7 +118,10 @@ class LabelConditionedEncoder(nn.Module):
             return contextualized_text
 
         label_tokens = self._tokenize(task_labels)
-        label_embeddings = self.text_encoder(**label_tokens).last_hidden_state[:, 0]
+        label_hidden_states = self.text_encoder(**label_tokens).last_hidden_state
+        label_mask = label_tokens["attention_mask"].unsqueeze(-1).to(label_hidden_states.dtype)
+        token_counts = label_mask.sum(dim=1).clamp_min(1)
+        label_embeddings = (label_hidden_states * label_mask).sum(dim=1) / token_counts
         expanded_labels = label_embeddings.unsqueeze(0).expand(len(text), -1, -1)
         attention_input = torch.cat(
             (contextualized_text.unsqueeze(1), expanded_labels),
@@ -130,9 +133,8 @@ class LabelConditionedEncoder(nn.Module):
             attention_input,
             need_weights=False,
         )
-        refined = self.attention_norm(
-            attention_input + self.attention_dropout(attended)
-        )
+        mixed = 0.1 * self.attention_dropout(attended) + 0.9 * attention_input
+        refined = self.attention_norm(mixed)
         return refined[:, 0]
 
 
