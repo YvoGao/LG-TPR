@@ -118,7 +118,7 @@ INTENT_MODEL_PATH=/path/to/domain-adapted-bert SPLIT=01 CUDA_DEVICE=0 bash run_i
 | `--patience` | 20 | 验证准确率早停耐心值 |
 | `--num-anchors` | topic/review 10；intent 5 | 每类伪锚点数量 R |
 
-论文说明 `eta`、最优传输熵正则、`rho`、`tau` 与关系损失权重由验证集选择，但未在正文给出具体数值。代码将它们显式暴露为：
+`eta`、最优传输熵正则、`rho`、`tau` 与关系损失权重由验证集选择：
 
 - `--relation-cost-weight`：公式 (6) 的 `eta`
 - `--sinkhorn-epsilon` 与 `--sinkhorn-iterations`：公式 (7) 的 Sinkhorn 配置
